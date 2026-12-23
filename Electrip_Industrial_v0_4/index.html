@@ -4,35 +4,21 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#123047"><meta name="description" content="Herramientas de electricidad industrial">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon192.png"><link rel="stylesheet" href="styles.css">
-  <head>
-  <title>Electrip</title>
-  <style>
-    #nl-badge-frame,
-    [id*="netlify"],
-    [class*="netlify"],
-    iframe[src*="netlify"] {
-      display: none !important;
-      visibility: hidden !important;
-      opacity: 0 !important;
-      pointer-events: none !important;
-    }
-  </style>
-    <script>
-  setInterval(() => {
-    document.querySelectorAll('a, div, iframe').forEach(el => {
-      if (el.innerText && el.innerText.trim() === 'Powered by Netlify') {
-        el.remove();
-      }
-      if (el.shadowRoot) {
-        const btn = el.shadowRoot.querySelector('a, div');
-        if (btn && btn.textContent.includes('Powered by Netlify')) {
-          el.remove();
+    <title>Electrip</title>
+  <script>
+    setInterval(() => {
+      document.querySelectorAll('*').forEach(el => {
+        if (el.shadowRoot) {
+          const txt = el.shadowRoot.textContent || '';
+          if (txt.includes('Powered by Netlify')) el.remove();
         }
-      }
-    });
-  }, 300);
-</script>
-
+        if (el.children.length === 0 && el.textContent.trim() === 'Powered by Netlify') {
+          let parent = el.closest('a, div, aside, footer') || el;
+          parent.remove();
+        }
+      });
+    }, 200);
+  </script>
 </head>
 <body>
 <header><div class="logo"><img src="icons/icon192.png" alt="Electrip"></div><div><small>ELECTRICIDAD · AUTOMATIZACIÓN</small><h1>Electrip <span>Industrial</span></h1></div><span id="connection" class="status">Conectando…</span></header>
