@@ -1,0 +1,425 @@
+:root{--navy:#123047;--blue:#1e6585;--cyan:#d9edf4;--paper:#f4f7f9;--ink:#172b38;--muted:#61717b;--line:#dbe4e9;--white:#fff;--orange:#f3b34c}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}header{display:flex;align-items:center;gap:13px;padding:16px max(20px,calc((100vw - 1180px)/2));background:var(--navy);color:#fff}.logo{width:46px;height:46px;border:1px solid #7ca3b5;border-radius:12px;display:grid;place-items:center;font-weight:900}header h1{font-size:1.15rem;margin:0}header h1 span{color:#9bd5e7}header small{color:#a9c9d5;font-size:.68rem;letter-spacing:.1em}.status{margin-left:auto;font-size:.75rem;border:1px solid #456679;border-radius:99px;padding:5px 10px}main{max-width:1180px;margin:auto;padding:28px 20px 45px}.intro{padding:20px 0 25px}.intro small,.heading small{color:var(--blue);font-size:.7rem;font-weight:800;letter-spacing:.12em}.intro h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.12;letter-spacing:-.04em;margin:7px 0}.intro p,.muted{color:var(--muted)}.tabs{display:flex;gap:6px;padding:5px;margin:10px 0 25px;background:#e8eef1;border-radius:13px;overflow:auto}.tab{border:0;background:transparent;color:#52646f;font:inherit;font-weight:700;padding:10px 15px;border-radius:9px;white-space:nowrap;cursor:pointer}.tab.active{background:white;color:var(--navy)}.heading{margin-bottom:17px}.heading h2{font-size:1.55rem;margin:0;letter-spacing:-.03em}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 5px 20px #17344906}.panel-title{display:flex;gap:12px;align-items:center;margin-bottom:17px}.tool-icon{display:grid;place-items:center;flex:0 0 44px;height:44px;background:var(--cyan);color:var(--navy);border-radius:12px;font-weight:800}.panel h3{margin:0 0 3px;font-size:1.02rem}.panel-title p{margin:0;color:var(--muted);font-size:.84rem}label{display:block;font-size:.83rem;font-weight:700;margin:14px 0 6px}input,textarea,select{display:block;width:100%;font:inherit;color:var(--ink);background:#fbfcfd;border:1px solid #cfdbe1;border-radius:9px;padding:10px 12px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1e65851a}input:disabled{background:#edf1f3;color:#74818a}.input-grid,.filters{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.results{margin-top:18px;background:#f1f7f9;border-radius:11px;padding:13px 14px;display:grid;gap:10px}.results>div{display:flex;justify-content:space-between;gap:12px;align-items:center}.results span{color:var(--muted);font-size:.84rem}.results strong{font-size:1rem;color:var(--navy);font-variant-numeric:tabular-nums;text-align:right}.hint{font-size:.8rem;color:var(--muted);margin:12px 0 0}.notice{background:#fff6e6;border-left:3px solid var(--orange);padding:12px 14px;border-radius:7px;font-size:.9rem;margin:18px 0}.step{display:flex;gap:14px;padding:16px 0;border-top:1px solid var(--line)}.step>b{display:grid;place-items:center;flex:0 0 34px;height:34px;background:var(--navy);color:#fff;border-radius:50%}.step p{margin:0;color:var(--muted);font-size:.9rem}.primary{margin-top:15px;background:var(--navy);color:white;border:0;border-radius:9px;padding:11px 16px;font:inherit;font-weight:750;cursor:pointer}.notes{display:grid;gap:10px;margin-top:18px}.note{border:1px solid var(--line);border-radius:11px;padding:13px}.note h3{margin:0 0 5px}.note p{white-space:pre-wrap;margin:0;color:var(--muted);overflow-wrap:anywhere}.note button{margin-top:8px}.hidden{display:none!important}.subhead{margin-top:24px}.table-wrap{width:100%;overflow:auto;border:1px solid var(--line);border-radius:10px;margin:12px 0 18px;}table{border-collapse:collapse;width:100%;font-size:.84rem;min-width:680px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}th{background:#eaf2f5;color:var(--navy);font-weight:800;position:sticky;top:0}tbody tr:nth-child(even){background:#fafcfd}tbody tr:last-child td{border-bottom:0}.empty-cell{color:#9aa6ad}footer{border-top:1px solid var(--line);margin-top:35px;padding-top:18px;color:var(--muted);font-size:.78rem}footer p{margin:5px 0}@media(max-width:720px){main{padding:18px 13px 35px}.grid{grid-template-columns:1fr}.panel{padding:18px}.input-grid,.filters{grid-template-columns:1fr 1fr}}.cover{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:48px 16px;background:#0b1620;border-radius:16px;color:#fff}
+.cover-logo{width:min(260px,70%);height:auto}
+.cover h2{margin:0;font-size:2rem}
+.cover p{margin:0;opacity:.8}
+/* Buscador de Inicio */
+#buscador{max-width:42rem;margin:1.5rem auto 0;padding:0 .25rem}
+#buscador [hidden]{display:none}
+#buscador label{display:block;font-weight:600;margin-bottom:.4rem}
+#buscador .bus-input{width:100%;box-sizing:border-box;margin:0;font:inherit;font-size:1rem;padding:.8rem 1rem;border-radius:10px;border:1px solid rgba(128,128,128,.55);background:rgba(128,128,128,.12);color:inherit}
+#buscador .bus-input:focus-visible{outline:2px solid #f5b301;outline-offset:2px}
+#buscador .bus-estado{margin:.6rem 0 .4rem;font-size:.9rem;opacity:.8;min-height:1.2em}
+#buscador .bus-resultados{display:grid;gap:.5rem}
+#buscador .bus-res{appearance:none;display:block;width:100%;margin:0;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:.7rem .9rem;border-radius:10px;border:1px solid rgba(128,128,128,.4);background:rgba(128,128,128,.08);box-shadow:none}
+#buscador .bus-res:hover,#buscador .bus-res:focus-visible{border-color:#f5b301;outline:none}
+#buscador .bus-res strong{display:block;font-size:1rem}
+#buscador .bus-res small{display:block;margin-top:.15rem;opacity:.75}
+#buscador .bus-temas{margin-top:.9rem}
+#buscador .bus-temas p{margin:0 0 .4rem;font-size:.9rem;opacity:.8}
+#buscador .bus-chips{display:flex;flex-wrap:wrap;gap:.4rem}
+#buscador .bus-chip{appearance:none;margin:0;font:inherit;font-size:.9rem;color:inherit;cursor:pointer;padding:.35rem .8rem;border-radius:999px;border:1px solid rgba(128,128,128,.5);background:transparent;box-shadow:none}
+#buscador .bus-chip:hover,#buscador .bus-chip:focus-visible{border-color:#f5b301;outline:none}
+[data-buscar]{scroll-margin-top:5rem}
+.bus-destino{outline:3px solid #f5b301;outline-offset:4px;border-radius:8px}
+/* Imágenes en las fichas */
+.figura{margin:1rem 0;text-align:center}
+.figura img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.figura figcaption{margin-top:.4rem;font-size:.85rem;color:var(--muted)}
+#vd-steps > div { flex-wrap: wrap; gap: .25rem 1rem; }
+#vd-steps strong { text-align: right; }
+.vdrop { margin: 1rem 0; }
+.vdrop summary { cursor: pointer; font-weight: 700; margin-bottom: .75rem; }
+.tabla-punteras { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+.tabla-punteras th, .tabla-punteras td { padding: 8px; border-bottom: 1px solid #ccc; text-align: left; }
+.muestra-color {
+  display: inline-block;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 1px solid #888;
+  vertical-align: middle;
+  margin-right: 8px;}
+.ohm-steps { margin: 12px 0 0; padding-left: 20px; line-height: 1.7; }
+/* Espaciado uniforme entre desplegables */
+details.info-dropdown {
+  margin-bottom: 1rem;
+}
+
+/* Evita que el último desplegable de un contenedor tenga margen extra al final */
+details.info-dropdown:last-child {
+  margin-bottom: 0;
+}
+.help-text {
+  font-size: 0.85rem;
+  color: #666;
+  margin: 8px 0 16px 0;
+  line-height: 1.4;
+}
+/* Imagen reducida dentro de una ficha */
+.figura.pequena img{max-width:320px;width:100%}
+.help-text {
+  font-size: 0.85rem;
+  color: #666;
+  margin: 8px 0 16px 0;
+  line-height: 1.4;
+}
+
+/* Imagen reducida dentro de una ficha */
+.figura.pequena img{max-width:320px;width:100%}
+/* ===== Mejoras para móvil ===== */
+html{-webkit-text-size-adjust:100%}
+img,svg,video{max-width:100%;height:auto}
+
+@media(max-width:720px){
+  body{font-size:15px;-webkit-tap-highlight-color:transparent}
+
+  /* Cabecera más compacta */
+  header{padding:12px 14px;gap:10px}
+  .logo{width:40px;height:40px}
+  header h1{font-size:1.05rem}
+  header small{display:none}
+  .status{font-size:.68rem;padding:4px 8px}
+
+  main{padding:14px 12px calc(35px + env(safe-area-inset-bottom))}
+  .intro{padding:4px 0 10px}
+  .intro h2{font-size:1.6rem}
+
+  /* Pestañas fijas arriba, con scroll lateral */
+  .tabs{position:sticky;top:0;z-index:20;margin:6px -12px 18px;border-radius:0;padding:6px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;box-shadow:0 2px 8px #12304714}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{padding:12px 16px;min-height:44px}
+
+  /* Desplegables tipo tarjeta, fáciles de pulsar */
+  details.info-dropdown{background:#fff;border:1px solid var(--line);border-radius:14px}
+  .info-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 16px;min-height:52px;font-weight:700;color:var(--navy)}
+  .info-summary::-webkit-details-marker{display:none}
+  .info-summary::after{content:"+";flex:0 0 auto;font-size:1.4rem;line-height:1;color:var(--blue)}
+  details[open]>.info-summary::after{content:"−"}
+  details[open]>.info-summary{border-bottom:1px solid var(--line)}
+  .info-content-box{padding:14px 16px 16px;margin-top:0!important}
+
+  /* Tablas: se desplazan de lado dentro de su caja */
+  .table-wrap{-webkit-overflow-scrolling:touch}
+  table{min-width:520px;font-size:.8rem}
+  .tabla-punteras{min-width:0}
+  th,td{padding:8px}
+
+  /* Formularios y botones cómodos con el dedo */
+  input,select,textarea{font-size:16px;padding:12px}
+  button,.primary{min-height:44px}
+  .panel{padding:16px}
+  .notice{font-size:.88rem;padding:11px 12px}
+  .ohm-steps{padding-left:18px}
+  .figura.pequena img{max-width:100%}
+}
+
+/* Pantallas muy estrechas: campos de uno en uno */
+@media(max-width:420px){
+  .input-grid,.filters{grid-template-columns:1fr}
+}
+.logo{overflow:hidden;padding:0}
+.logo img{display:block;width:100%;height:100%;object-fit:cover}
+.cover{background:#110f12}
+.vd-pasos > summary {
+  cursor: pointer;
+  font-weight: 600;
+  margin: 0.5rem 0;
+}
+/* Tabla con celdas agrupadas (rowspan): sin cebra */
+table.tabla-punteras.tabla-agrupada tbody tr:nth-child(n),
+table.tabla-punteras.tabla-agrupada tbody tr:nth-child(n) td {
+  background: transparent;
+}
+
+/* Celda de grupo (Norma, Tensión, Aislamiento...) */
+table.tabla-punteras.tabla-agrupada tbody tr:nth-child(n) td[rowspan] {
+  background: rgba(128, 128, 128, 0.12);
+  font-weight: 600;
+  vertical-align: middle;
+  border-right: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+/* Línea más marcada al empezar cada grupo */
+table.tabla-punteras.tabla-agrupada tbody tr:has(> td[rowspan]) > td {
+  border-top: 2px solid rgba(128, 128, 128, 0.45);
+}
+/* Tablas de terminales (faston y ojal) */
+.tabla-terminales td:nth-child(2){white-space:nowrap}
+@media(max-width:720px){
+  .tabla-terminales{font-size:.8rem}
+  .tabla-terminales th,.tabla-terminales td{padding:7px 5px}
+  .tabla-terminales .muestra-color{width:14px;height:14px;margin-right:5px}
+}
+/* Iconos de diferenciales */
+.rcd-ico { width: 56px; height: 40px; flex: none; }
+.rcd-iconos { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.rcd-txt {
+  display: inline-block;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  padding: 4px 8px;
+  font-size: .85rem;
+  white-space: nowrap;
+}/* Esquemas de conexionado de diferenciales */
+.rcd-esquemas { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: .8rem 0; }
+.rcd-esq-caja { margin: 0; padding: 8px; border: 1px dashed rgba(128,128,128,.6); border-radius: 6px; text-align: center; font-size: .85rem; }
+.rcd-esq { width: 100%; max-width: 130px; height: auto; }
+.rcd-no { color: #d32f2f; font-weight: bold; }
+
+
+
+/* ===== Ajustes responsive adicionales: móviles y tablets ===== */
+html {
+  width: 100%;
+  overflow-x: clip;
+  scroll-padding-top: 1rem;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: clip;
+}
+
+/* Evita que textos, resultados o elementos flex ensanchen la página */
+main,
+.view,
+.panel,
+.info-content-box,
+.panel-title,
+.panel-title > div,
+.results,
+.results > div {
+  min-width: 0;
+}
+
+p,
+li,
+th,
+td,
+strong,
+label {
+  overflow-wrap: anywhere;
+}
+
+button,
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+/* Las tablas conservan sus columnas y se desplazan dentro de su propio marco */
+.table-wrap {
+  max-width: 100%;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.table-wrap table {
+  margin: 0;
+}
+
+/* Que los resultados largos no aplasten sus etiquetas */
+.results > div {
+  flex-wrap: wrap;
+}
+/* Valores de resultados siempre a la derecha */
+.results > div strong {
+  margin-left: auto;
+  text-align: right;
+}
+}
+
+@media (max-width: 720px) {
+  header {
+    min-height: 64px;
+  }
+
+  header > div:nth-child(2) {
+    min-width: 0;
+  }
+
+  header h1 {
+    overflow-wrap: normal;
+  }
+
+  .status {
+    flex: 0 0 auto;
+    max-width: 42%;
+    white-space: nowrap;
+  }
+
+  .tabs {
+    max-width: calc(100vw + 24px);
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+  }
+
+  .tab {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+
+  .heading h2 {
+    font-size: 1.35rem;
+    line-height: 1.2;
+  }
+
+  .panel-title {
+    align-items: flex-start;
+  }
+
+  .panel-title > div {
+    flex: 1 1 auto;
+  }
+
+  .results > div {
+    align-items: flex-start;
+  }
+
+  .results span,
+  .results strong {
+    text-align: left;
+  }
+
+  .cover {
+    padding: 34px 14px;
+    gap: 12px;
+  }
+
+  .cover-logo {
+    width: min(220px, 76%);
+  }
+
+  .cover p {
+    max-width: 32rem;
+    font-size: .95rem;
+  }
+
+  /* Elementos flex creados directamente en el HTML pueden saltar de línea */
+  .panel [style*="display:flex"],
+  .info-content-box [style*="display:flex"] {
+    flex-wrap: wrap;
+  }
+
+  /* No permitir que una imagen o esquema fuerce el ancho de la pantalla */
+  .figura,
+  .figura img,
+  .rcd-esquemas,
+  .rcd-esq-caja {
+    max-width: 100%;
+  }
+
+  .rcd-esquemas {
+    grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  main {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  header {
+    padding-left: 10px;
+    padding-right: 10px;
+    gap: 8px;
+  }
+
+  .logo {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+  }
+
+  header h1 {
+    font-size: .98rem;
+  }
+
+  .status {
+    font-size: .62rem;
+    padding: 4px 6px;
+  }
+
+  .panel {
+    padding: 13px;
+    border-radius: 13px;
+  }
+
+  .info-content-box {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .info-summary {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .results {
+    padding: 11px;
+  }
+
+  .tool-icon {
+    flex-basis: 38px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 360px) {
+  header h1 {
+    font-size: .9rem;
+  }
+
+  .status {
+    max-width: 38%;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .intro h2 {
+    font-size: 1.4rem;
+  }
+
+  .tab {
+    padding: 10px 12px;
+    font-size: .9rem;
+  }
+}
+/* ===== Retoque móvil: menú abajo y lectura más cómoda ===== */
+@media (max-width:720px){
+  /* 1. Menú abajo, al alcance del pulgar */
+  .tabs{
+    position:fixed; top:auto; bottom:0; left:0; right:0;
+    max-width:none; margin:0; z-index:30;
+    background:#fff; border-top:1px solid var(--line);
+    padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+    box-shadow:0 -4px 16px #1230471f;
+  }
+  .tab{border-radius:99px}
+  .tab.active{background:var(--navy); color:#fff}
+  main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+
+  /* 2. Título y portada más compactos */
+  .intro h2{font-size:1.35rem}
+  .intro p{font-size:.9rem; margin:4px 0}
+  .cover{padding:20px 14px; gap:8px}
+  .cover-logo{width:min(170px,60%)}
+
+  /* 3. Menos cajas dentro de cajas = más ancho para leer */
+  .info-content-box{padding:12px}
+  .info-content-box .info-content-box{padding:0}
+  .info-content-box .panel{padding:0; border:0; box-shadow:none}
+  .info-content-box details.info-dropdown{margin-bottom:.6rem}
+
+  /* 4. Tablas: que no corten las palabras por la mitad */
+  th,td{overflow-wrap:normal; word-break:normal; vertical-align:top}
+}
+#ind-detalle .results > div {
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+#ind-detalle .results strong {
+  margin-left: auto;
+  text-align: right;
+}
