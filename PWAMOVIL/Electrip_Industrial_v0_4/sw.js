@@ -1,0 +1,1 @@
+const CACHE='electrip-industrial-v06';const FILES=['./','./index.html','./styles.css','./app.js','./sections-data.js','./buscador.js','./manifest.webmanifest','./tabla_referencia_secciones.jpg','./icons/icon-192.png','./icons/icon-512.png','./img/estrella-triangulo.jpg'];
