@@ -5,20 +5,22 @@
 <meta name="theme-color" content="#123047"><meta name="description" content="Herramientas de electricidad industrial">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon192.png"><link rel="stylesheet" href="styles.css">
     <title>Electrip</title>
-  <script>
+   <script>
     setInterval(() => {
-      document.querySelectorAll('*').forEach(el => {
-        if (el.shadowRoot) {
-          const txt = el.shadowRoot.textContent || '';
-          if (txt.includes('Powered by Netlify')) el.remove();
-        }
-        if (el.children.length === 0 && el.textContent.trim() === 'Powered by Netlify') {
-          let parent = el.closest('a, div, aside, footer') || el;
-          parent.remove();
+      document.querySelectorAll('body > *, html > *').forEach(el => {
+        if (['HEAD', 'BODY', 'HEADER', 'MAIN', 'FOOTER', 'SCRIPT', 'STYLE', 'LINK', 'META'].includes(el.tagName)) return;
+        el.remove();
+      });
+      document.querySelectorAll('iframe, div, a').forEach(el => {
+        const s = window.getComputedStyle(el);
+        const src = el.getAttribute('src') || el.getAttribute('href') || '';
+        if (src.includes('netlify') || (s.position === 'fixed' && parseInt(s.zIndex) > 9999)) {
+          el.remove();
         }
       });
     }, 200);
   </script>
+
 </head>
 <body>
 <header><div class="logo"><img src="icons/icon192.png" alt="Electrip"></div><div><small>ELECTRICIDAD · AUTOMATIZACIÓN</small><h1>Electrip <span>Industrial</span></h1></div><span id="connection" class="status">Conectando…</span></header>
